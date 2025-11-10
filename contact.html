@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Contact — Lunaria</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">
+    <img src="images/moon_logo.jpeg" alt="Moon" class="moon-logo">
+    Lunaria
+  </div>
+  <ul>
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+    <li><a href="showcase.html" class="nav-link">Showcase</a></li>
+    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+  </ul>
+</header>
+
+<main class="container">
+  <h2>Contact the Moon Council</h2>
+  <div class="form-card">
+    <form onsubmit="event.preventDefault(); alert('This form is a demo.');">
+      <label for="name">Name</label>
+      <input id="name" type="text" placeholder="Your name">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com">
+      <label for="message">Message</label>
+      <textarea id="message" rows="5"></textarea>
+      <div style="margin-top:12px;">
+        <button type="submit">Send (Demo)</button>
+      </div>
+    </form>
+  </div>
+
+  <section style="margin-top:14px;">
+    <h3>Visit Us</h3>
+    <p>Address: Temple of the Crescent Moon — Near the Silver Lake, Lunaria</p>
+  </section>
+
+  <!-- CANVAS ARTWORK BELOW CONTACT -->
+  <section style="margin-top:24px; text-align:center;">
+    <h3>Lunaria at Night</h3>
+    <canvas id="lunariaCanvas" width="900" height="380" style="max-width:100%; border-radius:12px; box-shadow:0 12px 28px rgba(0,0,0,0.4);"></canvas>
+  </section>
+
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>

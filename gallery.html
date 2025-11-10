@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gallery — Lunaria</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">
+    <img src="images/moon_logo.jpeg" alt="Moon" class="moon-logo">
+    Lunaria
+  </div>
+  <ul>
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+    <li><a href="showcase.html" class="nav-link">Showcase</a></li>
+    <li><a href="contact.html" class="nav-link">Contact</a></li>
+  </ul>
+</header>
+
+<main class="container">
+  <h2>Gallery — Moonlit Places</h2>
+  <p>Hover a scene to reveal moon glows. Click the guardian's face to learn more.</p>
+
+  <div class="gallery-row" style="align-items:flex-start; flex-wrap:wrap; gap:20px;">
+  <div class="gallery-row">
+  <!-- Moon Garden Base -->
+  <div class="gallery-card" style="width:520px;">
+    <img class="base" src="images/lunaria_base.jpeg" alt="Moon garden base">
+    <img class="top" src="images/lunaria_glow.jpeg" alt="Moon garden glow">
+    <div class="overlay">Moon Garden — Sakura Basin</div>
+  </div>
+
+  <!-- Dragon Face -->
+  <div style="text-align:center; margin-left:12px;">
+    <img id="dragonFace" src="images/dragon_face.jpeg" alt="Guardian Dragon" 
+         usemap="#dragonMap" style="max-width:180px; width:100%; border-radius:12px;">
+    <map name="dragonMap">
+      <!-- polygon coordinates for clickable face -->
+      <area shape="poly" coords="50,10,130,10,160,60,140,120,80,140,40,80" href="about.html" alt="Guardian Dragon">
+    </map>
+    <div style="margin-top:6px; font-weight:700; color:var(--accent);">Guardian Dragon</div>
+  </div>
+</div>
+</main>
+
+<script src="js/script.js"></script>
+
+<script>
+  // Responsive image map scaling for dragon face
+  function scaleImageMap(img) {
+    const mapName = img.getAttribute('usemap').replace('#','');
+    const map = document.querySelector('map[name="'+mapName+'"]');
+    const areas = map.getElementsByTagName('area');
+    const naturalWidth = img.naturalWidth;
+    const naturalHeight = img.naturalHeight;
+
+    function resize() {
+      const scaleX = img.clientWidth / naturalWidth;
+      const scaleY = img.clientHeight / naturalHeight;
+
+      for(let area of areas){
+        const original = area.dataset.coords || area.coords;
+        area.dataset.coords = original; // store original coords
+        const coords = original.split(',').map(Number);
+        const scaledCoords = coords.map((c,i) => i%2===0 ? c*scaleX : c*scaleY);
+        area.coords = scaledCoords.join(',');
+      }
+    }
+    window.addEventListener('resize', resize);
+    resize();
+  }
+
+  const dragonFace = document.getElementById('dragonFace');
+  if(dragonFace) scaleImageMap(dragonFace);
+</script>
+
+</body>
+</html>

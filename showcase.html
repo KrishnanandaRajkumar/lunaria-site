@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Showcase — Lunaria</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">
+    <img src="images/moon_logo.jpeg" alt="Moon" class="moon-logo">
+    Lunaria
+  </div>
+  <ul>
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+    <li><a href="showcase.html" class="nav-link active">Showcase</a></li>
+    <li><a href="contact.html" class="nav-link">Contact</a></li>
+  </ul>
+</header>
+
+<main class="container">
+  <h2>Showcase — Interactive Tools</h2>
+
+  <section style="margin-top:12px;">
+    <h3>Table Styler</h3>
+    <div class="controls">
+      <button id="width200">Width 200px</button>
+      <button id="width500">Width 500px</button>
+      <button id="b1">Border 1</button>
+      <button id="b10">Border 10</button>
+      <button id="b20">Border 20</button>
+      <button id="bgChange">Change BG</button>
+      <button id="resetTable">Reset</button>
+    </div>
+
+    <table id="stylerTable">
+      <thead>
+        <tr><th>Artifact</th><th>Power</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Moon Chalice</td><td>High</td><td>Regenerates light</td></tr>
+        <tr><td>Selenic Stone</td><td>Medium</td><td>Calms dragons</td></tr>
+        <tr><td>Lantern of Tides</td><td>Low</td><td>Guides boats</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section style="margin-top:22px;">
+    <h3>Polaroid Image Switcher</h3>
+    <div id="polaroidWrap">
+      <div class="polaroid" id="polaroidFrame">
+        <img id="polaroidImg" src="images/polaroid1.jpeg" alt="polaroid image">
+        <div id="imgCounter">Image 1 of 5</div>
+      </div>
+
+      <div class="controls" style="margin-top:8px;">
+        <button id="prev">Previous</button>
+        <button id="next">Next</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
